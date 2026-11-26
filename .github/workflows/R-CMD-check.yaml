@@ -2,7 +2,7 @@
 # Runs on R devel, release and oldrel so results match what CRAN checks.
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, 'release-*']
   pull_request:
     branches: [main, master]
   workflow_dispatch:
@@ -33,7 +33,7 @@ jobs:
       R_KEEP_PKG_SOURCE: yes
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: r-lib/actions/setup-pandoc@v2
 

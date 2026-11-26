@@ -396,13 +396,13 @@ get.para = function(param){
   case=NA
   marker=NA
   replicate=NA
-  riskratio=NA
-  no.case.snp=NA
-  missing=NA
+  riskratio=1
+  no.case.snp=0
+  missing=0
   outlier=NA
-  pc=NA
-  fulloutput=NA
-  cate=FALSE
+  pc="FALSE"
+  fulloutput="FALSE"
+  cate="FALSE"
   for (idx in 1:dim(param)[1]){
     if (param[idx,1]=='--setting'){
       name = as.character(param[idx,2])
@@ -439,14 +439,21 @@ get.para = function(param){
       outlier = as.numeric(strsplit(as.character(param[idx,2]),split=",")[[1]])
     }
     if (param[idx,1]=='--pc'){
-      pc = as.character(param[idx,2])
+      pc = toupper(trimws(as.character(param[idx,2])))
     }
     if (param[idx,1]=='--fulloutput'){
-      fulloutput = as.character(param[idx,2])
+      fulloutput = toupper(trimws(as.character(param[idx,2])))
     }
     if (param[idx,1]=='--cate'){
-      cate = as.character(param[idx,2])
+      cate = toupper(trimws(as.character(param[idx,2])))
     }
+  }
+  required = list("population"=population,"fst"=fst,"case"=case,"outlier"=outlier,
+                  "marker"=marker,"replicate"=replicate)
+  absent = names(required)[vapply(required, function(x) all(is.na(x)), logical(1))]
+  if (length(absent) > 0){
+    stop("Setting '", name, "' is missing required parameters: ",
+         paste0("--", absent, collapse=", "))
   }
   if ((length(population)+length(fst)+length(case)+length(outlier))/4.0 != length(population)){
     stop("Parameters are not correct! The given lists of population, fst, case, and outlier need to be the same length!")
@@ -496,15 +503,22 @@ get.para = function(param){
 #' \item{\code{--marker}}{Number of SNPs.}
 #' \item{\code{--replicate}}{Number of data sets to simulate with this
 #' setting.}
-#' \item{\code{--riskratio}}{Risk ratio used to generate the case SNPs.}
+#' \item{\code{--riskratio}}{Risk ratio used to generate the case SNPs.
+#' Optional, default 1.}
 #' \item{\code{--no.case.snp}}{Number of disease-associated SNPs added after
-#' the other SNPs.}
+#' the other SNPs. Optional, default 0.}
 #' \item{\code{--missing}}{Amount of missing data. The number of missing
-#' genotypes is this value times the total number of individuals. Use 0 for
-#' no missing data.}
-#' \item{\code{--pc}}{\code{TRUE} to calculate principal components (PCs).}
-#' \item{\code{--fulloutput}}{\code{TRUE} to write the extra output files.}
+#' genotypes is this value times the total number of individuals. Optional,
+#' default 0 (no missing data).}
+#' \item{\code{--pc}}{\code{TRUE} to calculate principal components (PCs).
+#' Optional, default \code{FALSE}.}
+#' \item{\code{--fulloutput}}{\code{TRUE} to write the extra output files.
+#' Optional, default \code{FALSE}.}
 #' }
+#'
+#' \code{TRUE} and \code{FALSE} are not case-sensitive. A setting that leaves
+#' out \code{--population}, \code{--fst}, \code{--case}, \code{--outlier},
+#' \code{--marker} or \code{--replicate} stops with an error.
 #'
 #' @section Output files:
 #' Each replicate \emph{n} gets these files in the setting's folder:
@@ -576,7 +590,7 @@ filest <- function(setting, out, thread = 1){
 
   if (!dir.exists(out.dir.prefix)){
     cat(paste0("Output directory doesn't exist: ",out.dir.prefix,"\nTrying to create ...\n"))
-    if (!dir.create(out.dir.prefix)){
+    if (!dir.create(out.dir.prefix, recursive = TRUE, showWarnings = FALSE)){
       cat(paste0("Couldn't create an output directory: ",out.dir.prefix,"\nPlease change the value of 'out' to another location.\n"))
       return(NA)
     }
@@ -614,7 +628,7 @@ filest <- function(setting, out, thread = 1){
     param=get.para(param.all[idx.range,])
     out.dir =  file.path(out.dir.prefix,param$name)
     cat(paste0("The simulated files will be saved in this directory: ",out.dir,"\n"))
-    dir.create(out.dir, showWarnings = TRUE, mode = "0755")
+    dir.create(out.dir, showWarnings = FALSE, mode = "0755")
     #foreach (idx.rep = 1:param$replicate) %dopar% {
     for (idx.rep in 1:param$replicate) {
 
@@ -888,7 +902,7 @@ filest <- function(setting, out, thread = 1){
         PC.projected = NULL
         if (sum(no.case) > 0){
           cat(paste0("Generating projected PCs #",set.no," - rep #",idx.rep,"\n"))
-          PC.projected = cal.pc.projection(object$snp, iid, status, label, no.pc = 10)
+          PC.projected = cal.pc.projection(object$snp, status = status, individual_id = iid, labels = label, no.pc = 10)
 
           filename = paste0(out.filename.prefix,"_PC.projected.txt")
           tmp.pc.projected = cbind(PC.projected$id,PC.projected$id,PC.projected$label,PC.projected$status,PC.projected$PC)

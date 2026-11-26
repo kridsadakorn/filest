@@ -1,3 +1,18 @@
+# FILEST 1.2.4
+
+* ISSUE-012: `filest()` no longer fails when a setting has cases and
+  `--pc=TRUE`. The arguments to `KRIS::cal.pc.projection()` were passed in the
+  wrong order.
+* ISSUE-013: `--riskratio`, `--no.case.snp`, `--missing`, `--pc` and
+  `--fulloutput` are now optional, with defaults 1, 0, 0, `FALSE` and `FALSE`.
+  A missing required parameter now gives a clear error.
+* ISSUE-014: `TRUE` and `FALSE` in the setting file are no longer
+  case-sensitive. Before, `--pc=true` was silently ignored.
+* ISSUE-015: `filest()` now creates nested output directories and no longer
+  warns when the output folder already exists.
+* ISSUE-016: CI now also runs on `release-*` branches and uses
+  `actions/checkout@v5`. Cleaned up `.Rbuildignore`.
+
 # FILEST 1.2.3
 
 * ISSUE-011: Rewrote the README and help pages to be easier to read. They now

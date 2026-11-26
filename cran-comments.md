@@ -1,6 +1,6 @@
 ## Update
 
-Version 1.2.3 (current CRAN version: 1.1.2).
+Version 1.2.4 (current CRAN version: 1.1.2).
 
 * Fixes the CRAN check NOTE about old-style citEntry()/personList() in CITATION.
 * URL and BugReports moved from GitLab to GitHub.

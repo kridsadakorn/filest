@@ -78,7 +78,7 @@ filest(setting = setting_file, out = "my_output")
 
 A setting file is a plain text file with one parameter per line, written as `--name=value`. Lines starting with `#` are comments. One file can hold several settings; each one starts with `--setting`.
 
-Lists have one value per population, separated by commas, so `--population`, `--fst`, `--case` and `--outlier` must all have the same length.
+Lists have one value per population, separated by commas, so `--population`, `--fst`, `--case` and `--outlier` must all have the same length. `--marker` and `--replicate` are also required; the other parameters are optional.
 
 | Parameter | Example | Meaning |
 |---|---|---|
@@ -89,11 +89,11 @@ Lists have one value per population, separated by commas, so `--population`, `--
 | `--outlier` | `0,0` | `1` if the population is an outlier group, `0` if not. |
 | `--marker` | `1000` | Number of SNPs. |
 | `--replicate` | `1` | Number of data sets to simulate with this setting. |
-| `--riskratio` | `1` | Risk ratio used to generate the case SNPs. |
-| `--no.case.snp` | `0` | Number of disease-associated SNPs added after the other SNPs. |
-| `--missing` | `0` | Amount of missing data. The number of missing genotypes is this value times the total number of individuals. |
-| `--pc` | `TRUE` | Whether to calculate principal components (PCs). |
-| `--fulloutput` | `TRUE` | Whether to write the extra output files. |
+| `--riskratio` | `1` | Risk ratio used to generate the case SNPs. Optional, default 1. |
+| `--no.case.snp` | `0` | Number of disease-associated SNPs added after the other SNPs. Optional, default 0. |
+| `--missing` | `0` | Amount of missing data. The number of missing genotypes is this value times the total number of individuals. Optional, default 0. |
+| `--pc` | `TRUE` | Whether to calculate principal components (PCs). Optional, default `FALSE`. |
+| `--fulloutput` | `TRUE` | Whether to write the extra output files. Optional, default `FALSE`. |
 
 ## Output files
 

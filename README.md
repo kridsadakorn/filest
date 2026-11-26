@@ -111,22 +111,23 @@ hold several settings; each one starts with `--setting`.
 
 Lists have one value per population, separated by commas, so
 `--population`, `--fst`, `--case` and `--outlier` must all have the same
-length.
+length. `--marker` and `--replicate` are also required; the other
+parameters are optional.
 
-| Parameter       | Example     | Meaning                                                                                                      |
-|-----------------|-------------|--------------------------------------------------------------------------------------------------------------|
-| `--setting`     | `example1`  | Name of the setting. The results are saved in a folder with this name.                                       |
-| `--population`  | `100,100`   | Number of individuals in each population.                                                                    |
-| `--fst`         | `0.01,0.01` | Fst between each population and the first population. The first two values should be equal.                  |
-| `--case`        | `0,0`       | Proportion of cases in each population (0 means no cases).                                                   |
-| `--outlier`     | `0,0`       | `1` if the population is an outlier group, `0` if not.                                                       |
-| `--marker`      | `1000`      | Number of SNPs.                                                                                              |
-| `--replicate`   | `1`         | Number of data sets to simulate with this setting.                                                           |
-| `--riskratio`   | `1`         | Risk ratio used to generate the case SNPs.                                                                   |
-| `--no.case.snp` | `0`         | Number of disease-associated SNPs added after the other SNPs.                                                |
-| `--missing`     | `0`         | Amount of missing data. The number of missing genotypes is this value times the total number of individuals. |
-| `--pc`          | `TRUE`      | Whether to calculate principal components (PCs).                                                             |
-| `--fulloutput`  | `TRUE`      | Whether to write the extra output files.                                                                     |
+| Parameter       | Example     | Meaning                                                                                                                           |
+|-----------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| `--setting`     | `example1`  | Name of the setting. The results are saved in a folder with this name.                                                            |
+| `--population`  | `100,100`   | Number of individuals in each population.                                                                                         |
+| `--fst`         | `0.01,0.01` | Fst between each population and the first population. The first two values should be equal.                                       |
+| `--case`        | `0,0`       | Proportion of cases in each population (0 means no cases).                                                                        |
+| `--outlier`     | `0,0`       | `1` if the population is an outlier group, `0` if not.                                                                            |
+| `--marker`      | `1000`      | Number of SNPs.                                                                                                                   |
+| `--replicate`   | `1`         | Number of data sets to simulate with this setting.                                                                                |
+| `--riskratio`   | `1`         | Risk ratio used to generate the case SNPs. Optional, default 1.                                                                   |
+| `--no.case.snp` | `0`         | Number of disease-associated SNPs added after the other SNPs. Optional, default 0.                                                |
+| `--missing`     | `0`         | Amount of missing data. The number of missing genotypes is this value times the total number of individuals. Optional, default 0. |
+| `--pc`          | `TRUE`      | Whether to calculate principal components (PCs). Optional, default `FALSE`.                                                       |
+| `--fulloutput`  | `TRUE`      | Whether to write the extra output files. Optional, default `FALSE`.                                                               |
 
 ## Output files
 

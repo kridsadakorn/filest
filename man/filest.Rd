@@ -49,15 +49,22 @@ otherwise their mean is used.}
 \item{\code{--marker}}{Number of SNPs.}
 \item{\code{--replicate}}{Number of data sets to simulate with this
 setting.}
-\item{\code{--riskratio}}{Risk ratio used to generate the case SNPs.}
+\item{\code{--riskratio}}{Risk ratio used to generate the case SNPs.
+Optional, default 1.}
 \item{\code{--no.case.snp}}{Number of disease-associated SNPs added after
-the other SNPs.}
+the other SNPs. Optional, default 0.}
 \item{\code{--missing}}{Amount of missing data. The number of missing
-genotypes is this value times the total number of individuals. Use 0 for
-no missing data.}
-\item{\code{--pc}}{\code{TRUE} to calculate principal components (PCs).}
-\item{\code{--fulloutput}}{\code{TRUE} to write the extra output files.}
+genotypes is this value times the total number of individuals. Optional,
+default 0 (no missing data).}
+\item{\code{--pc}}{\code{TRUE} to calculate principal components (PCs).
+Optional, default \code{FALSE}.}
+\item{\code{--fulloutput}}{\code{TRUE} to write the extra output files.
+Optional, default \code{FALSE}.}
 }
+
+\code{TRUE} and \code{FALSE} are not case-sensitive. A setting that leaves
+out \code{--population}, \code{--fst}, \code{--case}, \code{--outlier},
+\code{--marker} or \code{--replicate} stops with an error.
 }
 
 \section{Output files}{

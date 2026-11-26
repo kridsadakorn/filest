@@ -4,6 +4,66 @@ Newest first.
 
 ---
 
+### ISSUE-016: CI misses release branches; loose .Rbuildignore
+- Reported: 2026-11-26
+- Type: ci
+- Planned bump: patch
+- Status: resolved
+- Description: The workflow only ran on pushes to main/master, so pushes to release-1.2.1 were never checked. actions/checkout@v4 runs on Node 20, which GitHub is retiring. .Rbuildignore had unanchored patterns (e.g. `packages_*` matched any path containing "packages").
+- Resolved: 2026-11-26
+- Version: 1.2.4
+- Files: .github/workflows/R-CMD-check.yaml, .Rbuildignore, .gitignore
+- Commit: ISSUE-012..016: Fix filest() bugs found by local testing, update CI (v1.2.4)
+- Verification: local R CMD check --as-cran --no-manual (R 4.1.3): Status 1 NOTE (machine clock only); tests: FAIL 0, PASS 57. CI changes need a push to verify.
+
+### ISSUE-015: filest() cannot create nested output directories
+- Reported: 2026-11-26
+- Type: bug
+- Planned bump: patch
+- Status: resolved
+- Description: dir.create() was not recursive, so out = "a/b" failed with NA when "a" did not exist; reruns warned "already exists".
+- Resolved: 2026-11-26
+- Version: 1.2.4
+- Files: R/filest.R, tests/testthat/test_issues.R
+- Commit: ISSUE-012..016: Fix filest() bugs found by local testing, update CI (v1.2.4)
+- Verification: regression test in tests/testthat/test_issues.R; local R CMD check --as-cran: 1 NOTE (clock), PASS 57
+
+### ISSUE-014: TRUE/FALSE in the setting file are case-sensitive
+- Reported: 2026-11-26
+- Type: bug
+- Planned bump: patch
+- Status: resolved
+- Description: `--pc=true` was silently treated as FALSE.
+- Resolved: 2026-11-26
+- Version: 1.2.4
+- Files: R/filest.R, tests/testthat/test_issues.R
+- Commit: ISSUE-012..016: Fix filest() bugs found by local testing, update CI (v1.2.4)
+- Verification: regression test in tests/testthat/test_issues.R; local R CMD check --as-cran: 1 NOTE (clock), PASS 57
+
+### ISSUE-013: Leaving out an optional parameter crashes filest()
+- Reported: 2026-11-26
+- Type: bug
+- Planned bump: patch
+- Status: resolved
+- Description: Without a `--missing`, `--pc` or `--fulloutput` line, filest() stopped with "missing value where TRUE/FALSE needed". Missing required parameters gave the same cryptic error.
+- Resolved: 2026-11-26
+- Version: 1.2.4
+- Files: R/filest.R, README.Rmd, README.md, man/filest.Rd, tests/testthat/test_issues.R
+- Commit: ISSUE-012..016: Fix filest() bugs found by local testing, update CI (v1.2.4)
+- Verification: regression test in tests/testthat/test_issues.R; local R CMD check --as-cran: 1 NOTE (clock), PASS 57
+
+### ISSUE-012: filest() fails with cases and --pc=TRUE
+- Reported: 2026-11-26
+- Type: bug
+- Planned bump: patch
+- Status: resolved
+- Description: Error "'x' must be an array of at least two dimensions". filest() called KRIS::cal.pc.projection(X, iid, status, ...) but the signature is (X, status, individual_id, labels), so the IDs were used as case/control status.
+- Resolved: 2026-11-26
+- Version: 1.2.4
+- Files: R/filest.R, tests/testthat/test_issues.R
+- Commit: ISSUE-012..016: Fix filest() bugs found by local testing, update CI (v1.2.4)
+- Verification: regression test in tests/testthat/test_issues.R; local R CMD check --as-cran: 1 NOTE (clock), PASS 57
+
 ### ISSUE-011: README and help pages hard to read
 - Reported: 2026-11-26
 - Type: docs
