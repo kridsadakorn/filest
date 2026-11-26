@@ -11,41 +11,42 @@ filest(setting, out, thread = 1)
 
 \item{out}{An absolute path for output files}
 
-\item{thread}{A number to specify a maximum thread to be run in parallel}
+\item{thread}{The maximum number of threads to run in parallel}
 }
 \value{
-NULL if done successfully. NA if output directory can't be created.
+\code{NULL} (invisibly) on success. \code{NA} if the output directory cannot
+be created or the setting file does not exist.
 }
 \description{
 The output files are saved to the specified directory according to \code{out}.
 }
 \details{
-This function takes the specific input file containing the settings
-for simulations. It allows multiple settings for several simulation within
-one file. The simulation-setting file must be a text file. The line started
-with "--" indicates the parameters for simulation, and the line started with
-"#" are comments. Empty lines are allowed in the setting file. The parameters
-in the setting file are listed below:
+This function reads a setting file that describes one or more
+simulations. The setting file must be a text file. Lines starting with "--"
+set simulation parameters, and lines starting with "#" are comments. Empty
+lines are allowed. The parameters are:
 \itemize{
-\item \code{--setting}	A name of setting
-\item \code{--population} A list that indicates the numbers of population
-separated by comma
-\item \code{--fst}	A list that indicates the Fst values separated by comma.
-Each Fst value represents a genetic distance of that particular population
-and the first population. The Fst values for the first population and the
-second population should be the same values, otherwise they will be summed up
-and devided by two.
-\item \code{--case} A list that indicates the ratio values of cases separated
-by comma
-\item \code{--outlier}	A list that indicates the logical values (0/1) whether
-that population are outliers, separated by comma
-\item \code{--marker} A number of SNPs
-\item \code{--replicate}	A number of replicates
-\item \code{--riskratio} A number of replicates
-\item \code{--no.case.snp}	A number of case SNPs
-\item \code{--pc} A logical value (TRUE/FALSE) whether PCs will be calculated.
-\item \code{--fulloutput} A logical value (TRUE/FALSE) whether all
-information will be exported.
+\item \code{--setting} The name of the setting
+\item \code{--population} The number of individuals in each population,
+separated by commas
+\item \code{--fst} The Fst values, separated by commas. Each Fst value is
+the genetic distance between that population and the first population. The
+Fst values of the first and second populations should be the same;
+otherwise they are summed and divided by two.
+\item \code{--case} The proportion of cases in each population, separated
+by commas
+\item \code{--outlier} For each population, 1 if it is an outlier group
+and 0 if not, separated by commas
+\item \code{--marker} The number of SNPs
+\item \code{--replicate} The number of replicates
+\item \code{--riskratio} The risk ratio used to generate the case SNPs
+\item \code{--no.case.snp} The number of case SNPs
+\item \code{--missing} The amount of missing data. The number of missing
+genotypes is this value multiplied by the total number of individuals; 0
+means no missing data.
+\item \code{--pc} TRUE or FALSE: whether to calculate principal components
+(PCs)
+\item \code{--fulloutput} TRUE or FALSE: whether to export all information
 }
 }
 \examples{

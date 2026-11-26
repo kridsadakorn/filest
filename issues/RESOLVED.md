@@ -4,6 +4,18 @@ Newest first.
 
 ---
 
+### ISSUE-010: Spelling and grammar mistakes in the documentation
+- Reported: 2026-11-26
+- Type: docs
+- Planned bump: patch
+- Status: resolved
+- Description: Typos ("Combind", "devided", "suggessfully", "maker", "DESCRRIPTION", "Romoved"), broken sentences in README, DESCRIPTION and NEWS, `--riskratio` described as "A number of replicates", `--missing` undocumented, wrong return value for create.template.setting(); the Zenodo DOI badge returned 404 (now points to the concept DOI 10.5281/zenodo.4499544).
+- Resolved: 2026-11-26
+- Version: 1.2.2
+- Files: DESCRIPTION, NEWS.md, README.Rmd, README.md (knitted), R/FILEST_package.R, R/filest.R, man/
+- Commit: ISSUE-010: Fix spelling and grammar in documentation (v1.2.2)
+- Verification: local R CMD check --as-cran --no-manual (R 4.1.3): 0 errors, 0 warnings, NOTEs only for the machine clock and missing pandoc; tests: FAIL 0, PASS 42. The PDF manual was not built locally (LaTeX lacks inconsolata.sty).
+
 ### ISSUE-007: Dead links and badges in README
 - Reported: 2026-11-26
 - Type: docs

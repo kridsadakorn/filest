@@ -2,7 +2,7 @@
 % Please edit documentation in R/filest.R
 \name{cbind_bigmatrix}
 \alias{cbind_bigmatrix}
-\title{Combind two matrices by column for big data, internally used for
+\title{Combine two matrices by column for big data, used internally for
 parallelization}
 \usage{
 cbind_bigmatrix(a, b)
@@ -16,7 +16,7 @@ cbind_bigmatrix(a, b)
 The combined matrix by column
 }
 \description{
-Combind two matrices by column for big data, internally used for
+Combine two matrices by column for big data, used internally for
 parallelization
 }
 \examples{

@@ -9,11 +9,11 @@ create.template.setting(out.file, no.setting = 1)
 \arguments{
 \item{out.file}{An absolute path to a new setting file}
 
-\item{no.setting}{A number of simulated settings}
+\item{no.setting}{The number of settings to write}
 }
 \value{
-An output directory if suggessfully created. Null if a setting file
-can't be created.
+The path to the new setting file. If \code{out.file} already
+exists, a number is added to the file name.
 }
 \description{
 Create a template for a setting file of function filest

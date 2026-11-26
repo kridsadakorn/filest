@@ -1,6 +1,6 @@
 # Open issues
 
-Next free number: **ISSUE-010**
+Next free number: **ISSUE-011**
 
 ## Template
 

@@ -12,18 +12,18 @@ status](https://www.r-pkg.org/badges/version/FILEST)](https://CRAN.R-project.org
 MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Lifecycle:
 maturing](https://img.shields.io/badge/lifecycle-maturing-blue.svg)](https://lifecycle.r-lib.org/articles/stages.html)
-[![DOI](https://zenodo.org/badge/333290990.svg)](https://zenodo.org/badge/latestdoi/333290990)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.4499544.svg)](https://doi.org/10.5281/zenodo.4499544)
 [![FOSSA
 Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fkridsadakorn%2Ffilest.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fkridsadakorn%2Ffilest?ref=badge_shield)
 <!-- badges: end -->
 
 `FILEST` (Fine-Level Structure Simulator) is a population genetic
-simulator. The simulator is able to generate synthetic datasets for
-single-nucleotide polymorphisms (SNP) for multiple populations. The
-genetic distances among populations can be set according to the Fixation
-Index (Fst). This tool is able to simulate outlying individuals and
-missing SNPs can be specified. For Genome-wide association study (GWAS),
-disease status can be set in desired level according risk ratio.
+simulator. It generates synthetic single-nucleotide polymorphism (SNP)
+datasets for multiple populations. The genetic distances among
+populations can be set according to the Fixation Index (Fst). It can
+also simulate outlying individuals and missing genotypes. For
+genome-wide association studies (GWAS), disease status can be set at the
+desired level according to a risk ratio.
 
 ## Installation
 
@@ -34,58 +34,57 @@ You can install the released version of FILEST from
 install.packages("FILEST")
 ```
 
-Alternatively, you can install the dev version of FILEST from
-[Github](https://github.com/kridsadakorn/filest) with
+Alternatively, you can install the development version of FILEST from
+[GitHub](https://github.com/kridsadakorn/filest) with:
 
 ``` r
 install.packages("remotes")
 remotes::install_github("kridsadakorn/filest", dependencies = TRUE)
 ```
 
-## Document
+## Documentation
 
-You can see the reference manual from:
-<https://www.biostatgen.org/filest/>
+The reference manual is at <https://www.biostatgen.org/filest/>.
 
 ## Example
 
-This best way to understand the package is the run the demo function and
-edit the parameters in the setting file:
+The best way to understand the package is to run the demo function and
+then edit the parameters in the setting file:
 
 ``` r
 library(FILEST)
 
 output_dir <- demo.filest()
-#> Creating a setting file ... /var/folders/k6/3_1zxcc90dgd495vv1432wf40000gn/T//Rtmpo0wJhk/example1.txt
-#> Generating the simulated data  to  ... /var/folders/k6/3_1zxcc90dgd495vv1432wf40000gn/T//Rtmpo0wJhk
-#> Start [S0] at 2022-04-27 02:31:39
-#> Setting file is : /var/folders/k6/3_1zxcc90dgd495vv1432wf40000gn/T//Rtmpo0wJhk/example1.txt
-#> The simulated files will be saved in this directory: /var/folders/k6/3_1zxcc90dgd495vv1432wf40000gn/T//Rtmpo0wJhk/example1
+#> Creating a setting file ... /var/folders/k6/3_1zxcc90dgd495vv1432wf40000gn/T//RtmpF6XJLC/example1.txt
+#> Generating the simulated data in ... /var/folders/k6/3_1zxcc90dgd495vv1432wf40000gn/T//RtmpF6XJLC
+#> Start [S0] at 2026-11-26 10:19:55
+#> Setting file: /var/folders/k6/3_1zxcc90dgd495vv1432wf40000gn/T//RtmpF6XJLC/example1.txt
+#> The simulated files will be saved in this directory: /var/folders/k6/3_1zxcc90dgd495vv1432wf40000gn/T//RtmpF6XJLC/example1
 #> Creating data file setting #1 - rep #1
-#> Done - 0.0299999713897705078 secs
+#> Done - 0.0308110713958740234 secs
 #> Writing data files setting #1 - rep #1
-#> Done - 0.149560928344726562 secs
+#> Done - 0.149091005325317383 secs
 #> Creating status file setting #1 - rep #1
-#> Done - 0.15028691291809082 secs
+#> Done - 0.14989018440246582 secs
 #> Estimating Fst setting #1 - rep #1
-#> Done - 0.163115024566650391 secs
-#> Creating maker information setting #1 - rep #1
-#> Done - 0.320117950439453125 secs
+#> Done - 0.162003040313720703 secs
+#> Creating marker information setting #1 - rep #1
+#> Done - 0.315765142440795898 secs
 #> Generating PC scores #1 - rep #1
-#> Generating EigenVector  #1 - rep #1
-#> Done - 0.678966999053955078 secs
+#> Generating eigenvectors #1 - rep #1
+#> Done - 0.679439067840576172 secs
 ```
 
-The demo function creates the setting file at a temp directory as
-`example1.txt`, and you can use as a template to edit:
+The demo function writes the setting file `example1.txt` to a temporary
+directory. You can use it as a template:
 
 ``` r
 print(file.path(output_dir,"example1.txt"))
-#> [1] "/var/folders/k6/3_1zxcc90dgd495vv1432wf40000gn/T//Rtmpo0wJhk/example1.txt"
+#> [1] "/var/folders/k6/3_1zxcc90dgd495vv1432wf40000gn/T//RtmpF6XJLC/example1.txt"
 ```
 
-The demo function create the simulated files at a temp directory as
-\`well.`example1`.
+The simulated files are saved in the folder `example1` in the same
+temporary directory:
 
 ``` r
 dir(file.path(output_dir,"example1"))
@@ -110,7 +109,7 @@ Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fkridsadakorn%2Ffil
 
 ## About
 
--   Prof. Kristel Van Steen, visit
-    <img src="man/figures/bio3_logo.png" width="40px" align="center"/><br />
--   Kridsadakorn Chaichoompu, visit
-    <a href="https://www.biostatgen.org/" border=0 style="border:0; text-decoration:none; outline:none"><img src="man/figures/biostatgen_logo.png" width="110px" align="center"/></a><br />
+- Prof. Kristel Van Steen
+  <img src="man/figures/bio3_logo.png" width="40px" align="center"/><br />
+- Kridsadakorn Chaichoompu, visit
+  <a href="https://www.biostatgen.org/" border=0 style="border:0; text-decoration:none; outline:none"><img src="man/figures/biostatgen_logo.png" width="110px" align="center"/></a><br />

@@ -1,11 +1,11 @@
 #' Fine-Level Structure Simulator
 #'
-#' A population genetic simulator, which is able to generate synthetic datasets
-#' for single-nucleotide polymorphisms (SNP) for multiple populations. The
-#' genetic distances among populations can be set according to the Fixation
-#' Index (Fst). This tool is able to simulate outlying individuals and missing
-#' SNPs can be specified. For Genome-wide association study (GWAS), disease
-#' status can be set in desired level according risk ratio.
+#' A population genetic simulator that generates synthetic single-nucleotide
+#' polymorphism (SNP) datasets for multiple populations. The genetic distances
+#' among populations can be set according to the Fixation Index (Fst). It can
+#' also simulate outlying individuals and missing genotypes. For genome-wide
+#' association studies (GWAS), disease status can be set at the desired level
+#' according to a risk ratio.
 #'
 #' The R package \pkg{FILEST} requires \pkg{KRIS}.
 #'
@@ -21,6 +21,5 @@
 #' @keywords internal
 #' @import KRIS
 "_PACKAGE"
-#> [1] "_PACKAGE"
 
 NULL

@@ -1,3 +1,10 @@
+# FILEST 1.2.2
+
+* ISSUE-010: Fixed spelling and grammar in the help pages, README, DESCRIPTION,
+  NEWS and console messages, and replaced the dead Zenodo DOI badge.
+  Documented the `--missing` setting and corrected the description of
+  `--riskratio`.
+
 # FILEST 1.2.1
 
 * ISSUE-001: Rewrote `inst/CITATION` with `bibentry()`.
@@ -14,71 +21,72 @@
 
 # FILEST 1.2.0
 
-* Add the new way to random the value for outliers because the previous cannot 
-use that the values will be different from the old values
+* Changed how random values are drawn for outliers. Outlier values now differ
+  from those produced by earlier versions.
 
 # FILEST 1.1.3
 
-* Update URL of Gitlab in description
+* Updated the GitLab URL in DESCRIPTION.
 
 # FILEST 1.1.2
 
-* Update the package according to R v4
+* Updated the package for R 4.0.
 
 # FILEST 1.1.1
 
-* Added the complete libraries in FILEST_package.R
+* Declared all imported packages in `FILEST_package.R`.
 
 # FILEST 1.1.0
 
-* Added function create.setting.file
+* Added the function `create.setting.file()`.
 
 
 # FILEST 1.0.3
 
 ## Updates
 
-* Dropped off all RD files for internal functions
+* Removed the Rd files for internal functions.
 
 
 # FILEST 1.0.2
 
 ## Updates
 
-* Added references in the DESCRIPTION file
-* Added single quotes for Software's names in the DESCRRIPTION file
-* Added checking for output directory and input file
+* Added references to the DESCRIPTION file.
+* Added single quotes around software names in the DESCRIPTION file.
+* Added checks for the output directory and the input file.
 
 
 # FILEST 1.0.1
 
 ## Updates
 
-* FILEST 1.0.1 is released under GPL-2|GPL-3
+* FILEST 1.0.1 is released under GPL-2 | GPL-3.
 
 # FILEST 1.0.0
 
 ## NOTES
 
-* Shift from 0.3.7 to 1.0.0 to release
+* Moved from version 0.3.7 to 1.0.0 for the first release.
 
 ## Updates
 
-* Romoved all codes related to doMC and doParallel, there is a problem in Windows.
+* Removed all code related to doMC and doParallel because it caused problems
+  on Windows.
 
 # FILEST 0.3.7
 
 ## Updates
 
-* Added all manual files for all functions
-* Added all unit tests
+* Added help pages for all functions.
+* Added unit tests.
 
 ## Changes
 
-* Removed save.PC.plot() and replaced with KRIS::plot3views
+* Removed `save.PC.plot()` and replaced it with `KRIS::plot3views()`.
 
 # FILEST 0.3.6
 
 ## Initial project in GitLab
 
-* Uploaded and Synchronized all files
+* Uploaded and synchronized all files.

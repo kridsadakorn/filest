@@ -2,7 +2,7 @@
 % Please edit documentation in R/filest.R
 \name{demo.filest}
 \alias{demo.filest}
-\title{Demonstration the filest function}
+\title{Demonstrate the filest function}
 \usage{
 demo.filest()
 }
@@ -10,7 +10,8 @@ demo.filest()
 The output directory
 }
 \description{
-This function generates the setting file and demonstrate how to use \code{\link{filest}}.
+This function writes an example setting file and shows how to use
+\code{\link{filest}}.
 }
 \examples{
 

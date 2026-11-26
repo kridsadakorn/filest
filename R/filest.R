@@ -297,7 +297,7 @@ generate.label = function(pop,outlier){
 
 
 
-#' Combind two matrices by row for big data, internally used for
+#' Combine two matrices by row for big data, used internally for
 #' parallelization
 #'
 #' @param a The first matrix
@@ -336,7 +336,7 @@ rbind_bigmatrix <- function(a,b){
   }
 }
 
-#' Combind two matrices by column for big data, internally used for
+#' Combine two matrices by column for big data, used internally for
 #' parallelization
 #'
 #' @param a The first matrix
@@ -402,7 +402,7 @@ get.para = function(param){
     if (param[idx,1]=='--population'){
       population = as.numeric(strsplit(as.character(param[idx,2]),split=",")[[1]])
       if (length(population[which(population<2)])>0){
-        cat(paste0("Warning: replaced all numbers of population that are less than 2 by 2\n"))
+        cat(paste0("Warning: population sizes smaller than 2 were set to 2\n"))
         population[which(population<2)] = 2
       }
     }
@@ -455,36 +455,37 @@ get.para = function(param){
 #'
 #' @param setting An absolute path to a setting file
 #' @param out An absolute path for output files
-#' @param thread A number to specify a maximum thread to be run in parallel
+#' @param thread The maximum number of threads to run in parallel
 #'
-#' @return NULL if done successfully. NA if output directory can't be created.
+#' @return `NULL` (invisibly) on success. `NA` if the output directory cannot
+#' be created or the setting file does not exist.
 #'
-#' @details This function takes the specific input file containing the settings
-#' for simulations. It allows multiple settings for several simulation within
-#' one file. The simulation-setting file must be a text file. The line started
-#' with "--" indicates the parameters for simulation, and the line started with
-#' "#" are comments. Empty lines are allowed in the setting file. The parameters
-#' in the setting file are listed below:
+#' @details This function reads a setting file that describes one or more
+#' simulations. The setting file must be a text file. Lines starting with "--"
+#' set simulation parameters, and lines starting with "#" are comments. Empty
+#' lines are allowed. The parameters are:
 #' \itemize{
-#' \item \code{--setting}	A name of setting
-#' \item \code{--population} A list that indicates the numbers of population
-#' separated by comma
-#' \item \code{--fst}	A list that indicates the Fst values separated by comma.
-#' Each Fst value represents a genetic distance of that particular population
-#' and the first population. The Fst values for the first population and the
-#' second population should be the same values, otherwise they will be summed up
-#' and devided by two.
-#' \item \code{--case} A list that indicates the ratio values of cases separated
-#' by comma
-#' \item \code{--outlier}	A list that indicates the logical values (0/1) whether
-#' that population are outliers, separated by comma
-#' \item \code{--marker} A number of SNPs
-#' \item \code{--replicate}	A number of replicates
-#' \item \code{--riskratio} A number of replicates
-#' \item \code{--no.case.snp}	A number of case SNPs
-#' \item \code{--pc} A logical value (TRUE/FALSE) whether PCs will be calculated.
-#' \item \code{--fulloutput} A logical value (TRUE/FALSE) whether all
-#' information will be exported.
+#' \item \code{--setting} The name of the setting
+#' \item \code{--population} The number of individuals in each population,
+#' separated by commas
+#' \item \code{--fst} The Fst values, separated by commas. Each Fst value is
+#' the genetic distance between that population and the first population. The
+#' Fst values of the first and second populations should be the same;
+#' otherwise they are summed and divided by two.
+#' \item \code{--case} The proportion of cases in each population, separated
+#' by commas
+#' \item \code{--outlier} For each population, 1 if it is an outlier group
+#' and 0 if not, separated by commas
+#' \item \code{--marker} The number of SNPs
+#' \item \code{--replicate} The number of replicates
+#' \item \code{--riskratio} The risk ratio used to generate the case SNPs
+#' \item \code{--no.case.snp} The number of case SNPs
+#' \item \code{--missing} The amount of missing data. The number of missing
+#' genotypes is this value multiplied by the total number of individuals; 0
+#' means no missing data.
+#' \item \code{--pc} TRUE or FALSE: whether to calculate principal components
+#' (PCs)
+#' \item \code{--fulloutput} TRUE or FALSE: whether to export all information
 #' }
 #'
 #' @export
@@ -560,7 +561,7 @@ filest <- function(setting, out, thread = 1){
   old.options = options(scipen=15, digits=18)
   on.exit(options(old.options), add = TRUE)
 
-  cat(paste0("Setting file is : ",fname.input,"\n"))
+  cat(paste0("Setting file: ",fname.input,"\n"))
 
   param.all = read.table(fname.input,header=F,sep="=")
   settings = which(param.all=='--setting')
@@ -592,7 +593,7 @@ filest <- function(setting, out, thread = 1){
       cat(paste0("Done - ",format(Sys.time()-start.time),"\n"))
 
       if (sum(param$outlier)>0){
-        cat(paste0("Create outliers #",set.no," - rep #",idx.rep,"\n"))
+        cat(paste0("Creating outliers #",set.no," - rep #",idx.rep,"\n"))
         raw.data = create.outlier(raw.data,param$population,param$outlier)
         cat(paste0("Done - ",format(Sys.time()-start.time),"\n"))
       }
@@ -601,7 +602,7 @@ filest <- function(setting, out, thread = 1){
       no.row = dim(raw.data)[1]
       no.col = dim(raw.data)[2]
       if (param$missing > 0){
-        cat(paste0("Create missing data #",set.no," - rep #",idx.rep,"\n"))
+        cat(paste0("Creating missing data #",set.no," - rep #",idx.rep,"\n"))
         no.missing = round(param$missing * sum(param$population))
         if (no.missing>0){
           for (i in 1:no.missing){
@@ -636,7 +637,7 @@ filest <- function(setting, out, thread = 1){
 
       if (param$cate == "TRUE"){
         #Categorical data - factominer input, individuals as row, variables as column
-        cat(paste0("Creating Categorical files setting #",set.no," - rep #",idx.rep,"\n"))
+        cat(paste0("Creating categorical files setting #",set.no," - rep #",idx.rep,"\n"))
         cate.data = c()
         marker_id = paste0(rep('m',param$marker),1:param$marker)
         cate.data = t(apply(raw.data,1,do.create.cate,t(as.matrix(marker_id))))
@@ -765,7 +766,7 @@ filest <- function(setting, out, thread = 1){
       }
 
       cat(paste0("Done - ",format(Sys.time()-start.time),"\n"))
-      cat(paste0("Creating maker information setting #",set.no," - rep #",idx.rep,"\n"))
+      cat(paste0("Creating marker information setting #",set.no," - rep #",idx.rep,"\n"))
 
       #create marker information
       marker_id = paste0(rep('marker',param$marker),1:param$marker)
@@ -841,7 +842,7 @@ filest <- function(setting, out, thread = 1){
         plot3views(PC,plot.label)
         dev.off()
 
-        cat(paste0("Generating EigenVector  #",set.no," - rep #",idx.rep,"\n"))
+        cat(paste0("Generating eigenvectors #",set.no," - rep #",idx.rep,"\n"))
         PC = cal.pc.linear(object$snp,PCscore=FALSE,no.pc=10,data.type="snp")$PC
 
         filename = paste0(out.filename.prefix,"_eigenvector10.txt")
@@ -849,7 +850,7 @@ filest <- function(setting, out, thread = 1){
 
         PC.projected = NULL
         if (sum(no.case) > 0){
-          cat(paste0("Generating projected PCs  #",set.no," - rep #",idx.rep,"\n"))
+          cat(paste0("Generating projected PCs #",set.no," - rep #",idx.rep,"\n"))
           PC.projected = cal.pc.projection(object$snp, iid, status, label, no.pc = 10)
 
           filename = paste0(out.filename.prefix,"_PC.projected.txt")
@@ -899,9 +900,10 @@ filest <- function(setting, out, thread = 1){
   invisible(NULL)
 }
 
-#' Demonstration the filest function
+#' Demonstrate the filest function
 #'
-#' This function generates the setting file and demonstrate how to use \code{\link{filest}}.
+#' This function writes an example setting file and shows how to use
+#' \code{\link{filest}}.
 #'
 #' @return The output directory
 #' @export
@@ -933,7 +935,7 @@ demo.filest <- function(){
   for (i in txt){ write(i,fo)}
   close(fo)
 
-  cat(paste0("Generating the simulated data  to  ... ",outdir,"\n"))
+  cat(paste0("Generating the simulated data in ... ",outdir,"\n"))
   filest(setting = settingfile, out = outdir, thread = 1)
 
   return(outdir)
@@ -942,10 +944,10 @@ demo.filest <- function(){
 #' Create a template for a setting file of function filest
 #'
 #' @param out.file An absolute path to a new setting file
-#' @param no.setting A number of simulated settings
+#' @param no.setting The number of settings to write
 #'
-#' @return An output directory if suggessfully created. Null if a setting file
-#' can't be created.
+#' @return The path to the new setting file. If \code{out.file} already
+#' exists, a number is added to the file name.
 #' @export
 #'
 #' @examples
@@ -969,7 +971,7 @@ create.template.setting <- function(out.file, no.setting = 1){
       f.new = paste0(f.name,co,'.',f.ext)
     }
     outfile = f.new
-    cat(paste0("The given file exists\nThe setting file will be saved as ... ",outfile,"\n"))
+    cat(paste0("The given file already exists.\nThe setting file will be saved as ... ",outfile,"\n"))
   }else{
     cat(paste0("The setting file will be saved as ... ",outfile,"\n"))
   }
