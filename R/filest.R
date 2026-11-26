@@ -116,7 +116,6 @@ do.create.cate = function(marker,name){
 # @param X An input matrix containing SNPs in additive coding
 # @param population A vector of labels for all individuals
 # @param outlier A number to specify the amount of outliers to be generated
-#' @import rARPACK
 #' @importFrom stats runif
 # @return The modified matrix with outliers
 
@@ -442,8 +441,7 @@ get.para = function(param){
     }
   }
   if ((length(population)+length(fst)+length(case)+length(outlier))/4.0 != length(population)){
-    cat(paste0("Parameters are not correct! The given lists of population, fst, case, and outlier need to be the same length!\n"))
-    quit()
+    stop("Parameters are not correct! The given lists of population, fst, case, and outlier need to be the same length!")
   }
   ret = list("name"=name,"population"=population,"fst"=fst,"case"=case,"marker"=marker,"replicate"=replicate,
              "riskratio"=riskratio,"no.case.snp"=no.case.snp,"missing"=missing,"outlier"=outlier,"pc"=pc,
@@ -559,9 +557,8 @@ filest <- function(setting, out, thread = 1){
   #parallel.clusters=makeCluster(no.thread,type="SOCK")
   #registerDoParallel(parallel.clusters)
 
-  options(scipen=15)
-  options(digits=18)
-  set.seed( as.integer((as.double(Sys.time())*1000+Sys.getpid()) %% 2^31) )
+  old.options = options(scipen=15, digits=18)
+  on.exit(options(old.options), add = TRUE)
 
   cat(paste0("Setting file is : ",fname.input,"\n"))
 

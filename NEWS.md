@@ -1,3 +1,16 @@
+# FILEST 1.2.1
+
+* ISSUE-001: Rewrote `inst/CITATION` with `bibentry()`.
+* ISSUE-002: Added `tests/testthat.R` so that `R CMD check` runs the tests.
+* ISSUE-003: Updated the GitHub Actions workflow.
+* ISSUE-004: `filest()` now restores `options()` and no longer calls
+  `set.seed()`, so a seed set by the user is respected. Invalid settings raise
+  an error instead of quitting R.
+* ISSUE-005: Removed the unused dependency 'rARPACK', declared 'tools', and
+  removed `LazyData`.
+* ISSUE-006: `URL` and `BugReports` now point to GitHub.
+* ISSUE-007: Removed dead links and badges from the README.
+
 
 # FILEST 1.2.0
 

@@ -14,7 +14,7 @@ SNPs can be specified. For Genome-wide association study (GWAS), disease
 status can be set in desired level according risk ratio.
 }
 \details{
-The R package \pkg{FILEST} requires \pkg{KRIS} and \pkg{rARPACK}.
+The R package \pkg{FILEST} requires \pkg{KRIS}.
 
 Here is the list of functions in the R package \pkg{FILEST}:
 \itemize{
@@ -28,8 +28,8 @@ Here is the list of functions in the R package \pkg{FILEST}:
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://gitlab.com/kris.ccp/filest}
-  \item Report bugs at \url{https://gitlab.com/kris.ccp/filest/issues}
+  \item \url{https://github.com/kridsadakorn/filest}
+  \item Report bugs at \url{https://github.com/kridsadakorn/filest/issues}
 }
 
 }
