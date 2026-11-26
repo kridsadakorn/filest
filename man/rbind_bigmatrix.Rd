@@ -2,22 +2,23 @@
 % Please edit documentation in R/filest.R
 \name{rbind_bigmatrix}
 \alias{rbind_bigmatrix}
-\title{Combine two matrices by row for big data, used internally for
-parallelization}
+\title{Combine two matrices by row}
 \usage{
 rbind_bigmatrix(a, b)
 }
 \arguments{
-\item{a}{The first matrix}
+\item{a}{The first matrix.}
 
-\item{b}{The second matrix}
+\item{b}{The second matrix.}
 }
 \value{
-The combined matrix by row
+The combined matrix. If one matrix is \code{NULL}, the other is
+returned. Returns \code{NULL} if both are \code{NULL} or if the numbers of
+columns differ.
 }
 \description{
-Combine two matrices by row for big data, used internally for
-parallelization
+Joins two matrices by row by filling a preallocated matrix. Used
+internally by \code{\link{filest}}.
 }
 \examples{
 X <- matrix(c(1,2,0,1,2,2,1,2,0,0,1,2,1,2,2,2),ncol=4)

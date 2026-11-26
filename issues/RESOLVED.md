@@ -4,6 +4,18 @@ Newest first.
 
 ---
 
+### ISSUE-011: README and help pages hard to read
+- Reported: 2026-11-26
+- Type: docs
+- Planned bump: patch
+- Status: resolved
+- Description: The README and help pages listed parameters as long run-on items, did not describe the output files, and the demo output in the README was long console logging.
+- Resolved: 2026-11-26
+- Version: 1.2.3
+- Files: README.Rmd, README.md (knitted), R/filest.R, R/FILEST_package.R, man/, NEWS.md
+- Commit: ISSUE-011: Rewrite README and help pages for readability (v1.2.3)
+- Verification: local R CMD check --as-cran --no-manual (R 4.1.3, with pandoc): Status 1 NOTE (machine clock only); tests: FAIL 0, PASS 42
+
 ### ISSUE-010: Spelling and grammar mistakes in the documentation
 - Reported: 2026-11-26
 - Type: docs

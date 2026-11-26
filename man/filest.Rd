@@ -2,79 +2,112 @@
 % Please edit documentation in R/filest.R
 \name{filest}
 \alias{filest}
-\title{Simulate data for multiple populations}
+\title{Simulate SNP data for multiple populations}
 \usage{
 filest(setting, out, thread = 1)
 }
 \arguments{
-\item{setting}{An absolute path to a setting file}
+\item{setting}{Path to the setting file. See \code{\link{create.template.setting}}
+to create one.}
 
-\item{out}{An absolute path for output files}
+\item{out}{Path to the output directory. It is created if it does not exist.}
 
-\item{thread}{The maximum number of threads to run in parallel}
+\item{thread}{Kept for backward compatibility. It is not used; the
+simulation runs on a single thread.}
 }
 \value{
-\code{NULL} (invisibly) on success. \code{NA} if the output directory cannot
-be created or the setting file does not exist.
+\code{NULL}, invisibly, on success. \code{NA} if the setting file
+does not exist or the output directory cannot be created.
 }
 \description{
-The output files are saved to the specified directory according to \code{out}.
+Reads a setting file, simulates SNP data for each setting in it and writes
+the results to a folder named after the setting inside \code{out}.
 }
-\details{
-This function reads a setting file that describes one or more
-simulations. The setting file must be a text file. Lines starting with "--"
-set simulation parameters, and lines starting with "#" are comments. Empty
-lines are allowed. The parameters are:
-\itemize{
-\item \code{--setting} The name of the setting
-\item \code{--population} The number of individuals in each population,
-separated by commas
-\item \code{--fst} The Fst values, separated by commas. Each Fst value is
-the genetic distance between that population and the first population. The
-Fst values of the first and second populations should be the same;
-otherwise they are summed and divided by two.
-\item \code{--case} The proportion of cases in each population, separated
-by commas
-\item \code{--outlier} For each population, 1 if it is an outlier group
-and 0 if not, separated by commas
-\item \code{--marker} The number of SNPs
-\item \code{--replicate} The number of replicates
-\item \code{--riskratio} The risk ratio used to generate the case SNPs
-\item \code{--no.case.snp} The number of case SNPs
-\item \code{--missing} The amount of missing data. The number of missing
-genotypes is this value multiplied by the total number of individuals; 0
-means no missing data.
-\item \code{--pc} TRUE or FALSE: whether to calculate principal components
-(PCs)
-\item \code{--fulloutput} TRUE or FALSE: whether to export all information
+\section{Setting file}{
+
+A setting file is a plain text file with one parameter per line, written as
+\code{--name=value}. Lines starting with \code{#} are comments and empty
+lines are ignored. One file can hold several settings; each one starts with
+\code{--setting}.
+
+Lists have one value per population, separated by commas, so
+\code{--population}, \code{--fst}, \code{--case} and \code{--outlier} must
+all have the same length.
+
+\describe{
+\item{\code{--setting}}{Name of the setting. The results are saved in a
+folder with this name.}
+\item{\code{--population}}{Number of individuals in each population, for
+example \code{100,100}. Values below 2 are set to 2.}
+\item{\code{--fst}}{Fst between each population and the first population,
+for example \code{0.01,0.01}. The first two values should be equal;
+otherwise their mean is used.}
+\item{\code{--case}}{Proportion of cases in each population, for example
+\code{0.5,0}. Use 0 for no cases.}
+\item{\code{--outlier}}{\code{1} if the population is an outlier group,
+\code{0} if not.}
+\item{\code{--marker}}{Number of SNPs.}
+\item{\code{--replicate}}{Number of data sets to simulate with this
+setting.}
+\item{\code{--riskratio}}{Risk ratio used to generate the case SNPs.}
+\item{\code{--no.case.snp}}{Number of disease-associated SNPs added after
+the other SNPs.}
+\item{\code{--missing}}{Amount of missing data. The number of missing
+genotypes is this value times the total number of individuals. Use 0 for
+no missing data.}
+\item{\code{--pc}}{\code{TRUE} to calculate principal components (PCs).}
+\item{\code{--fulloutput}}{\code{TRUE} to write the extra output files.}
 }
 }
+
+\section{Output files}{
+
+Each replicate \emph{n} gets these files in the setting's folder:
+\describe{
+\item{\code{simSNP_repn.bed}, \code{.bim}, \code{.fam}}{Genotypes in PLINK
+binary format.}
+\item{\code{simSNP_repn_data_numMark_rowVar_colInd.txt}}{Genotypes coded 0,
+1, 2 (missing is -1), one SNP per row.}
+\item{\code{simSNP_repn_individuals.txt}}{Individual ID, population label and
+disease status (1 = control, 2 = case).}
+\item{\code{simSNP_repn_estimated_Fst.txt}}{Fst estimated between each pair
+of populations.}
+\item{\code{simSNP_repn.RData}}{The simulated data as R objects.}
+\item{\code{simSNP_repn_PC10.txt}, \code{_eigenvector10.txt},
+\code{_PC.pdf}}{The first 10 PCs and a plot, when \code{--pc=TRUE}.}
+\item{\code{simSNP_repn_cases.*}, \code{_controls.*}}{Cases and controls in
+separate PLINK files, when \code{--no.case.snp} is above 0.}
+\item{\code{simSNP_repn_PC.projected.txt}, \code{.pdf}}{Projected PCs and a
+plot, when there are cases and \code{--pc=TRUE}.}
+\item{\code{simSNP_repn_data_numMark_rowInd_colVar.txt},
+\code{_individuals_with_header.txt}}{Extra files, when
+\code{--fulloutput=TRUE}.}
+}
+}
+
 \examples{
+# Write a setting file for two populations of 100 individuals each
+setting_file <- file.path(tempdir(), "example1.txt")
+writeLines(c(
+  "--setting=example1",
+  "--population=100,100",
+  "--fst=0.01,0.01",
+  "--case=0,0",
+  "--outlier=0,0",
+  "--marker=1000",
+  "--replicate=1",
+  "--riskratio=1",
+  "--no.case.snp=0",
+  "--pc=TRUE",
+  "--missing=0",
+  "--fulloutput=TRUE"
+), setting_file)
 
-#Check and run the demo from demo.filest()
-demo.filest()
+# Run the simulation and list the output files
+filest(setting = setting_file, out = tempdir())
+dir(file.path(tempdir(), "example1"))
 
-#Here is the code for demo.filest()
-txt <- "--setting=example1\n"
-txt <- paste0(txt, "--population=100,100\n")
-txt <- paste0(txt, "--fst=0.01,0.01\n")
-txt <- paste0(txt, "--case=0,0\n")
-txt <- paste0(txt, "--outlier=0,0\n")
-txt <- paste0(txt, "--marker=1000\n")
-txt <- paste0(txt, "--replicate=1\n")
-txt <- paste0(txt, "--riskratio=1\n")
-txt <- paste0(txt, "--no.case.snp=0\n")
-txt <- paste0(txt, "--pc=TRUE\n")
-txt <- paste0(txt, "--missing=0\n")
-txt <- paste0(txt, "--fulloutput=TRUE\n")
-
-outdir <- file.path(tempdir())
-
-settingfile <- file.path(outdir, "example1.txt")
-fo <- file(settingfile,"w")
-for (i in txt){ write(i,fo)}
-close(fo)
-
-filest(setting = settingfile, out = outdir, thread = 1)
-
+}
+\seealso{
+\code{\link{demo.filest}}, \code{\link{create.template.setting}}
 }

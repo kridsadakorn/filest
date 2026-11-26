@@ -1,3 +1,9 @@
+# FILEST 1.2.3
+
+* ISSUE-011: Rewrote the README and help pages to be easier to read. They now
+  include a quick start, a table of setting-file parameters and a list of
+  output files. The `filest()` example no longer runs the demo twice.
+
 # FILEST 1.2.2
 
 * ISSUE-010: Fixed spelling and grammar in the help pages, README, DESCRIPTION,

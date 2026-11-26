@@ -2,28 +2,31 @@
 % Please edit documentation in R/filest.R
 \name{create.template.setting}
 \alias{create.template.setting}
-\title{Create a template for a setting file of function filest}
+\title{Create a template setting file}
 \usage{
 create.template.setting(out.file, no.setting = 1)
 }
 \arguments{
-\item{out.file}{An absolute path to a new setting file}
+\item{out.file}{Path to the new setting file. If the file already exists,
+it is not overwritten; a number is added to the file name instead.}
 
-\item{no.setting}{The number of settings to write}
+\item{no.setting}{Number of settings to write (default 1).}
 }
 \value{
-The path to the new setting file. If \code{out.file} already
-exists, a number is added to the file name.
+The path of the file that was written.
 }
 \description{
-Create a template for a setting file of function filest
+Writes a setting file for \code{\link{filest}} with default values for
+three populations. Edit the file to set up your own simulation. The format
+is described in \code{\link{filest}}.
 }
 \examples{
-
-#Create 2 simulated settings
-
-output <- file.path(tempdir(),"example_setting.txt")
+# Create a setting file with two settings
+output <- file.path(tempdir(), "example_setting.txt")
 res <- create.template.setting(out.file = output, no.setting = 2)
-print(res)
+cat(readLines(res), sep = "\n")
 
+}
+\seealso{
+\code{\link{filest}}
 }

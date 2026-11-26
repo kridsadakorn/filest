@@ -297,13 +297,17 @@ generate.label = function(pop,outlier){
 
 
 
-#' Combine two matrices by row for big data, used internally for
-#' parallelization
+#' Combine two matrices by row
 #'
-#' @param a The first matrix
-#' @param b The second matrix
+#' Joins two matrices by row by filling a preallocated matrix. Used
+#' internally by \code{\link{filest}}.
 #'
-#' @return The combined matrix by row
+#' @param a The first matrix.
+#' @param b The second matrix.
+#'
+#' @return The combined matrix. If one matrix is \code{NULL}, the other is
+#' returned. Returns \code{NULL} if both are \code{NULL} or if the numbers of
+#' columns differ.
 #'
 #' @export
 #' @seealso \code{\link{cbind_bigmatrix}}
@@ -336,13 +340,17 @@ rbind_bigmatrix <- function(a,b){
   }
 }
 
-#' Combine two matrices by column for big data, used internally for
-#' parallelization
+#' Combine two matrices by column
 #'
-#' @param a The first matrix
-#' @param b The second matrix
+#' Joins two matrices by column by filling a preallocated matrix. Used
+#' internally by \code{\link{filest}}.
 #'
-#' @return The combined matrix by column
+#' @param a The first matrix.
+#' @param b The second matrix.
+#'
+#' @return The combined matrix. If one matrix is \code{NULL}, the other is
+#' returned. Returns \code{NULL} if both are \code{NULL} or if the numbers of
+#' rows differ.
 #'
 #' @export
 #' @seealso \code{\link{rbind_bigmatrix}}
@@ -449,44 +457,79 @@ get.para = function(param){
   return(ret)
 }
 
-#' Simulate data for multiple populations
+#' Simulate SNP data for multiple populations
 #'
-#' The output files are saved to the specified directory according to \code{out}.
+#' Reads a setting file, simulates SNP data for each setting in it and writes
+#' the results to a folder named after the setting inside \code{out}.
 #'
-#' @param setting An absolute path to a setting file
-#' @param out An absolute path for output files
-#' @param thread The maximum number of threads to run in parallel
+#' @param setting Path to the setting file. See \code{\link{create.template.setting}}
+#' to create one.
+#' @param out Path to the output directory. It is created if it does not exist.
+#' @param thread Kept for backward compatibility. It is not used; the
+#' simulation runs on a single thread.
 #'
-#' @return `NULL` (invisibly) on success. `NA` if the output directory cannot
-#' be created or the setting file does not exist.
+#' @return \code{NULL}, invisibly, on success. \code{NA} if the setting file
+#' does not exist or the output directory cannot be created.
 #'
-#' @details This function reads a setting file that describes one or more
-#' simulations. The setting file must be a text file. Lines starting with "--"
-#' set simulation parameters, and lines starting with "#" are comments. Empty
-#' lines are allowed. The parameters are:
-#' \itemize{
-#' \item \code{--setting} The name of the setting
-#' \item \code{--population} The number of individuals in each population,
-#' separated by commas
-#' \item \code{--fst} The Fst values, separated by commas. Each Fst value is
-#' the genetic distance between that population and the first population. The
-#' Fst values of the first and second populations should be the same;
-#' otherwise they are summed and divided by two.
-#' \item \code{--case} The proportion of cases in each population, separated
-#' by commas
-#' \item \code{--outlier} For each population, 1 if it is an outlier group
-#' and 0 if not, separated by commas
-#' \item \code{--marker} The number of SNPs
-#' \item \code{--replicate} The number of replicates
-#' \item \code{--riskratio} The risk ratio used to generate the case SNPs
-#' \item \code{--no.case.snp} The number of case SNPs
-#' \item \code{--missing} The amount of missing data. The number of missing
-#' genotypes is this value multiplied by the total number of individuals; 0
-#' means no missing data.
-#' \item \code{--pc} TRUE or FALSE: whether to calculate principal components
-#' (PCs)
-#' \item \code{--fulloutput} TRUE or FALSE: whether to export all information
+#' @section Setting file:
+#' A setting file is a plain text file with one parameter per line, written as
+#' \code{--name=value}. Lines starting with \code{#} are comments and empty
+#' lines are ignored. One file can hold several settings; each one starts with
+#' \code{--setting}.
+#'
+#' Lists have one value per population, separated by commas, so
+#' \code{--population}, \code{--fst}, \code{--case} and \code{--outlier} must
+#' all have the same length.
+#'
+#' \describe{
+#' \item{\code{--setting}}{Name of the setting. The results are saved in a
+#' folder with this name.}
+#' \item{\code{--population}}{Number of individuals in each population, for
+#' example \code{100,100}. Values below 2 are set to 2.}
+#' \item{\code{--fst}}{Fst between each population and the first population,
+#' for example \code{0.01,0.01}. The first two values should be equal;
+#' otherwise their mean is used.}
+#' \item{\code{--case}}{Proportion of cases in each population, for example
+#' \code{0.5,0}. Use 0 for no cases.}
+#' \item{\code{--outlier}}{\code{1} if the population is an outlier group,
+#' \code{0} if not.}
+#' \item{\code{--marker}}{Number of SNPs.}
+#' \item{\code{--replicate}}{Number of data sets to simulate with this
+#' setting.}
+#' \item{\code{--riskratio}}{Risk ratio used to generate the case SNPs.}
+#' \item{\code{--no.case.snp}}{Number of disease-associated SNPs added after
+#' the other SNPs.}
+#' \item{\code{--missing}}{Amount of missing data. The number of missing
+#' genotypes is this value times the total number of individuals. Use 0 for
+#' no missing data.}
+#' \item{\code{--pc}}{\code{TRUE} to calculate principal components (PCs).}
+#' \item{\code{--fulloutput}}{\code{TRUE} to write the extra output files.}
 #' }
+#'
+#' @section Output files:
+#' Each replicate \emph{n} gets these files in the setting's folder:
+#' \describe{
+#' \item{\code{simSNP_repn.bed}, \code{.bim}, \code{.fam}}{Genotypes in PLINK
+#' binary format.}
+#' \item{\code{simSNP_repn_data_numMark_rowVar_colInd.txt}}{Genotypes coded 0,
+#' 1, 2 (missing is -1), one SNP per row.}
+#' \item{\code{simSNP_repn_individuals.txt}}{Individual ID, population label and
+#' disease status (1 = control, 2 = case).}
+#' \item{\code{simSNP_repn_estimated_Fst.txt}}{Fst estimated between each pair
+#' of populations.}
+#' \item{\code{simSNP_repn.RData}}{The simulated data as R objects.}
+#' \item{\code{simSNP_repn_PC10.txt}, \code{_eigenvector10.txt},
+#' \code{_PC.pdf}}{The first 10 PCs and a plot, when \code{--pc=TRUE}.}
+#' \item{\code{simSNP_repn_cases.*}, \code{_controls.*}}{Cases and controls in
+#' separate PLINK files, when \code{--no.case.snp} is above 0.}
+#' \item{\code{simSNP_repn_PC.projected.txt}, \code{.pdf}}{Projected PCs and a
+#' plot, when there are cases and \code{--pc=TRUE}.}
+#' \item{\code{simSNP_repn_data_numMark_rowInd_colVar.txt},
+#' \code{_individuals_with_header.txt}}{Extra files, when
+#' \code{--fulloutput=TRUE}.}
+#' }
+#'
+#' @seealso \code{\link{demo.filest}}, \code{\link{create.template.setting}}
 #'
 #' @export
 #'
@@ -498,32 +541,26 @@ get.para = function(param){
 #' @importFrom grDevices dev.off pdf
 #'
 #' @examples
+#' # Write a setting file for two populations of 100 individuals each
+#' setting_file <- file.path(tempdir(), "example1.txt")
+#' writeLines(c(
+#'   "--setting=example1",
+#'   "--population=100,100",
+#'   "--fst=0.01,0.01",
+#'   "--case=0,0",
+#'   "--outlier=0,0",
+#'   "--marker=1000",
+#'   "--replicate=1",
+#'   "--riskratio=1",
+#'   "--no.case.snp=0",
+#'   "--pc=TRUE",
+#'   "--missing=0",
+#'   "--fulloutput=TRUE"
+#' ), setting_file)
 #'
-#' #Check and run the demo from demo.filest()
-#' demo.filest()
-#'
-#' #Here is the code for demo.filest()
-#' txt <- "--setting=example1\n"
-#' txt <- paste0(txt, "--population=100,100\n")
-#' txt <- paste0(txt, "--fst=0.01,0.01\n")
-#' txt <- paste0(txt, "--case=0,0\n")
-#' txt <- paste0(txt, "--outlier=0,0\n")
-#' txt <- paste0(txt, "--marker=1000\n")
-#' txt <- paste0(txt, "--replicate=1\n")
-#' txt <- paste0(txt, "--riskratio=1\n")
-#' txt <- paste0(txt, "--no.case.snp=0\n")
-#' txt <- paste0(txt, "--pc=TRUE\n")
-#' txt <- paste0(txt, "--missing=0\n")
-#' txt <- paste0(txt, "--fulloutput=TRUE\n")
-#'
-#' outdir <- file.path(tempdir())
-#'
-#' settingfile <- file.path(outdir, "example1.txt")
-#' fo <- file(settingfile,"w")
-#' for (i in txt){ write(i,fo)}
-#' close(fo)
-#'
-#' filest(setting = settingfile, out = outdir, thread = 1)
+#' # Run the simulation and list the output files
+#' filest(setting = setting_file, out = tempdir())
+#' dir(file.path(tempdir(), "example1"))
 #'
 filest <- function(setting, out, thread = 1){
 
@@ -900,18 +937,21 @@ filest <- function(setting, out, thread = 1){
   invisible(NULL)
 }
 
-#' Demonstrate the filest function
+#' Run a demo simulation
 #'
-#' This function writes an example setting file and shows how to use
-#' \code{\link{filest}}.
+#' Writes the setting file \code{example1.txt} to a temporary directory and
+#' runs \code{\link{filest}} on it. The setting simulates two populations of
+#' 100 individuals each with 1000 SNPs. Use the setting file as a starting
+#' point for your own simulations.
 #'
-#' @return The output directory
+#' @return The temporary directory that holds \code{example1.txt} and the
+#' output folder \code{example1}.
+#' @seealso \code{\link{filest}}, \code{\link{create.template.setting}}
 #' @export
 #'
 #' @examples
-#'
-#' #To run this function, simply call demo.filest()
-#' demo.filest()
+#' output_dir <- demo.filest()
+#' dir(file.path(output_dir, "example1"))
 #'
 demo.filest <- function(){
   txt = "--setting=example1\n"
@@ -941,22 +981,25 @@ demo.filest <- function(){
   return(outdir)
 }
 
-#' Create a template for a setting file of function filest
+#' Create a template setting file
 #'
-#' @param out.file An absolute path to a new setting file
-#' @param no.setting The number of settings to write
+#' Writes a setting file for \code{\link{filest}} with default values for
+#' three populations. Edit the file to set up your own simulation. The format
+#' is described in \code{\link{filest}}.
 #'
-#' @return The path to the new setting file. If \code{out.file} already
-#' exists, a number is added to the file name.
+#' @param out.file Path to the new setting file. If the file already exists,
+#' it is not overwritten; a number is added to the file name instead.
+#' @param no.setting Number of settings to write (default 1).
+#'
+#' @return The path of the file that was written.
+#' @seealso \code{\link{filest}}
 #' @export
 #'
 #' @examples
-#'
-#' #Create 2 simulated settings
-#'
-#' output <- file.path(tempdir(),"example_setting.txt")
+#' # Create a setting file with two settings
+#' output <- file.path(tempdir(), "example_setting.txt")
 #' res <- create.template.setting(out.file = output, no.setting = 2)
-#' print(res)
+#' cat(readLines(res), sep = "\n")
 #'
 create.template.setting <- function(out.file, no.setting = 1){
 
