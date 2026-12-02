@@ -18,3 +18,4 @@
 ^\.github$
 ^issues$
 ^cran-comments\.md$
+^LICENSE\.md$
