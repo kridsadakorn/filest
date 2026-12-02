@@ -11,7 +11,8 @@ This is an update of FILEST from version 1.1.2 (current CRAN) to 1.2.4.
 * local macOS (Darwin 24.2.0), R release
 * GitHub Actions (R-CMD-check): macOS release; Windows release and devel;
   Ubuntu devel, release and oldrel-1. All passed.
-* win-builder: R 4.6.2 (release): 0 errors | 0 warnings | 1 note (see below)
+* win-builder: R 4.6.2 (release) and R-devel (2026-11-17 r90926):
+  0 errors | 0 warnings | 1 note each (see below)
 
 ## R CMD check results
 
