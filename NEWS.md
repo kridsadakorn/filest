@@ -1,3 +1,8 @@
+# FILEST 1.2.6
+
+* ISSUE-009: The copyright holder in `LICENSE` is Kridsadakorn Chaichoompu
+  again, as in FILEST 1.1.2.
+
 # FILEST 1.2.5
 
 * ISSUE-017: Reworded the package description to remove a word that CRAN's

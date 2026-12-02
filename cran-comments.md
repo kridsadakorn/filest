@@ -1,6 +1,6 @@
 ## Update
 
-This is an update of FILEST from version 1.1.2 (current CRAN) to 1.2.5.
+This is an update of FILEST from version 1.1.2 (current CRAN) to 1.2.6.
 
 * Fixes the CRAN check NOTE about old-style `citEntry()`/`personList()` in CITATION.
 * URL and BugReports moved from GitLab to GitHub.
