@@ -9,9 +9,10 @@ This is an update of FILEST from version 1.1.2 (current CRAN) to 1.2.6.
 ## Test environments
 
 * local macOS (Darwin 24.2.0), R 4.1.3
-* GitHub Actions (R-CMD-check): macOS release; Windows release and devel;
-  Ubuntu devel, release and oldrel-1.
-* win-builder: R-release and R-devel
+* GitHub Actions (R-CMD-check): Windows release and devel;
+  Ubuntu devel, release and oldrel-1; macOS release.
+* win-builder: R 4.6.2 (release) and R-devel (2026-11-17 r90926):
+  Status OK on both.
 
 ## R CMD check results
 
