@@ -1,3 +1,8 @@
+# FILEST 1.2.5
+
+* ISSUE-017: Reworded the package description to remove a word that CRAN's
+  spell check flags ("polymorphism").
+
 # FILEST 1.2.4
 
 * ISSUE-012: `filest()` no longer fails when a setting has cases and
