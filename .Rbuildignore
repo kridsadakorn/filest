@@ -19,3 +19,4 @@
 ^issues$
 ^cran-comments\.md$
 ^LICENSE\.md$
+^\.[a-z]+$
